@@ -1,0 +1,330 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TechNova | Tecnología de Innovación</title>
+  <!-- Bootstrap 5 -->
+  <!-- Google Fonts -->
+  <!-- Bootstrap Icons -->
+  <style>
+    :root {
+      --accent: #00f5c4;
+      --dark: #050d1a;
+      --mid: #0d1f35;
+      --light: #e8f0fe;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--dark);
+      color: var(--light);
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .brand { font-family: 'Syne', sans-serif; }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      background: rgba(5,13,26,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0,245,196,0.15);
+      padding: 1rem 0;
+      position: sticky; top: 0; z-index: 999;
+    }
+    .navbar-brand { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.5rem; color: var(--accent) !important; letter-spacing: -1px; }
+    .nav-link { color: var(--light) !important; font-weight: 500; transition: color .2s; }
+    .nav-link:hover { color: var(--accent) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      background: radial-gradient(ellipse 80% 60% at 60% 40%, rgba(0,245,196,0.08) 0%, transparent 70%),
+                  linear-gradient(160deg, var(--dark) 60%, var(--mid) 100%);
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2300f5c4' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(0,245,196,0.12);
+      border: 1px solid rgba(0,245,196,0.35);
+      color: var(--accent);
+      padding: .35rem 1rem;
+      border-radius: 2rem;
+      font-size: .85rem;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+      letter-spacing: .5px;
+    }
+    .hero h1 { font-size: clamp(2.8rem, 6vw, 5rem); font-weight: 800; line-height: 1.05; letter-spacing: -2px; }
+    .hero h1 span { color: var(--accent); }
+    .hero p.lead { font-size: 1.2rem; color: rgba(232,240,254,0.7); max-width: 520px; line-height: 1.7; margin: 1.5rem 0 2.5rem; }
+    .btn-accent {
+      background: var(--accent); color: var(--dark);
+      font-family: 'Syne', sans-serif; font-weight: 700;
+      padding: .85rem 2.2rem; border-radius: .5rem;
+      border: none; font-size: 1rem; transition: all .25s;
+      text-decoration: none; display: inline-block;
+    }
+    .btn-accent:hover { background: #fff; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,245,196,.35); }
+    .btn-outline-accent {
+      border: 2px solid var(--accent); color: var(--accent);
+      background: transparent; font-family: 'Syne', sans-serif;
+      font-weight: 700; padding: .85rem 2rem; border-radius: .5rem;
+      font-size: 1rem; transition: all .25s; text-decoration: none;
+      display: inline-block;
+    }
+    .btn-outline-accent:hover { background: var(--accent); color: var(--dark); transform: translateY(-2px); }
+    .hero-visual {
+      background: var(--mid);
+      border: 1px solid rgba(0,245,196,0.2);
+      border-radius: 1.5rem;
+      padding: 2.5rem;
+      position: relative;
+    }
+    .hero-visual .stat { text-align: center; padding: 1rem; }
+    .hero-visual .stat .number { font-family: 'Syne', sans-serif; font-size: 2.4rem; font-weight: 800; color: var(--accent); }
+    .hero-visual .stat .label { font-size: .85rem; color: rgba(232,240,254,.6); }
+    .divider-v { width: 1px; background: rgba(0,245,196,0.2); margin: 0 auto; }
+
+    /* ── SECTION HEADER ── */
+    .section-label { color: var(--accent); font-size: .85rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: .75rem; }
+    .section-title { font-size: clamp(1.9rem, 4vw, 2.8rem); font-weight: 800; letter-spacing: -1px; line-height: 1.15; }
+    section { padding: 6rem 0; }
+
+    /* ── FEATURES ── */
+    #features { background: var(--mid); }
+    .feature-card {
+      background: var(--dark);
+      border: 1px solid rgba(0,245,196,0.12);
+      border-radius: 1rem;
+      padding: 2rem;
+      height: 100%;
+      transition: all .3s;
+    }
+    .feature-card:hover { border-color: rgba(0,245,196,0.4); transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,245,196,0.08); }
+    .feature-icon { font-size: 2rem; color: var(--accent); margin-bottom: 1rem; }
+    .feature-card h5 { font-family: 'Syne', sans-serif; font-weight: 700; margin-bottom: .6rem; }
+    .feature-card p { color: rgba(232,240,254,0.65); font-size: .95rem; line-height: 1.65; }
+
+    /* ── TENDENCIAS ── */
+    .trend-item {
+      display: flex; align-items: flex-start; gap: 1.25rem;
+      padding: 1.5rem; border-radius: 1rem;
+      border: 1px solid rgba(0,245,196,0.1);
+      background: var(--mid);
+      transition: border-color .25s;
+    }
+    .trend-item:hover { border-color: rgba(0,245,196,0.35); }
+    .trend-num { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; color: rgba(0,245,196,0.25); line-height: 1; min-width: 48px; }
+    .trend-item h6 { font-family: 'Syne', sans-serif; font-weight: 700; margin-bottom: .35rem; }
+    .trend-item p { color: rgba(232,240,254,0.6); font-size: .9rem; margin: 0; }
+
+    /* ── CTA ── */
+    #cta { background: linear-gradient(135deg, rgba(0,245,196,0.1) 0%, var(--dark) 100%); border-top: 1px solid rgba(0,245,196,0.15); }
+
+    /* ── FOOTER ── */
+    footer { background: var(--dark); border-top: 1px solid rgba(0,245,196,0.1); padding: 2rem 0; }
+    footer p { color: rgba(232,240,254,.4); font-size: .9rem; margin: 0; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+    .float { animation: float 5s ease-in-out infinite; }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand" href="#">⬡ TechNova</a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon" style="filter:invert(1)"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto gap-2">
+          <li class="nav-item"><a class="nav-link" href="#features">Tecnologías</a></li>
+          <li class="nav-item"><a class="nav-link" href="#tendencias">Tendencias</a></li>
+          <li class="nav-item"><a class="nav-link" href="#cta">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="container py-5">
+      <div class="row align-items-center gy-5">
+        <div class="col-lg-6">
+          <div class="hero-badge"><i class="bi bi-stars me-1"></i> Semana 5 · Innovación Digital</div>
+          <h1>El Futuro de la <span>Tecnología</span> está Aquí</h1>
+          <p class="lead">Exploramos las tendencias más disruptivas que están redefiniendo cómo vivimos, trabajamos y nos conectamos en la era digital.</p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#features" class="btn-accent">Explorar Ahora</a>
+            <a href="#tendencias" class="btn-outline-accent">Ver Tendencias</a>
+          </div>
+        </div>
+        <div class="col-lg-5 offset-lg-1">
+          <div class="hero-visual float">
+            <div class="row text-center g-0">
+              <div class="col-4 stat">
+                <div class="number">AI</div>
+                <div class="label">Inteligencia Artificial</div>
+              </div>
+              <div class="col-4 stat" style="border-left:1px solid rgba(0,245,196,0.2);border-right:1px solid rgba(0,245,196,0.2)">
+                <div class="number">IoT</div>
+                <div class="label">Internet de las Cosas</div>
+              </div>
+              <div class="col-4 stat">
+                <div class="number">5G</div>
+                <div class="label">Conectividad Global</div>
+              </div>
+            </div>
+            <hr style="border-color:rgba(0,245,196,0.15);margin:1.5rem 0">
+            <div class="row text-center g-0">
+              <div class="col-4 stat">
+                <div class="number">XR</div>
+                <div class="label">Realidad Extendida</div>
+              </div>
+              <div class="col-4 stat" style="border-left:1px solid rgba(0,245,196,0.2);border-right:1px solid rgba(0,245,196,0.2)">
+                <div class="number">⛓</div>
+                <div class="label">Blockchain</div>
+              </div>
+              <div class="col-4 stat">
+                <div class="number">☁</div>
+                <div class="label">Cloud Computing</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="container">
+      <div class="text-center mb-5">
+        <div class="section-label">Tecnologías Clave</div>
+        <h2 class="section-title">Pilares de la Innovación Digital</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-card">
+            <div class="feature-icon"><i class="bi bi-cpu-fill"></i></div>
+            <h5>Inteligencia Artificial</h5>
+            <p>Algoritmos de machine learning que aprenden, predicen y automatizan procesos complejos, transformando industrias enteras con decisiones en tiempo real.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-card">
+            <div class="feature-icon"><i class="bi bi-wifi"></i></div>
+            <h5>Internet de las Cosas (IoT)</h5>
+            <p>Billones de dispositivos conectados que recopilan y comparten datos, creando ciudades inteligentes, hogares automatizados y fábricas autónomas.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-card">
+            <div class="feature-icon"><i class="bi bi-shield-lock-fill"></i></div>
+            <h5>Ciberseguridad Avanzada</h5>
+            <p>Protección proactiva mediante IA que detecta amenazas antes de que ocurran, salvaguardando datos críticos y privacidad digital.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-card">
+            <div class="feature-icon"><i class="bi bi-cloud-fill"></i></div>
+            <h5>Cloud Computing</h5>
+            <p>Infraestructura escalable bajo demanda que permite a empresas crecer sin límites físicos, con acceso global e instantáneo a recursos computacionales.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-card">
+            <div class="feature-icon"><i class="bi bi-link-45deg"></i></div>
+            <h5>Blockchain</h5>
+            <p>Registros descentralizados e inmutables que eliminan intermediarios, garantizando transparencia en transacciones financieras, contratos y cadenas de suministro.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-card">
+            <div class="feature-icon"><i class="bi bi-vr"></i></div>
+            <h5>Realidad Extendida (XR)</h5>
+            <p>Fusión de mundos físico y digital mediante AR, VR y MR, revolucionando educación, entrenamiento médico, diseño industrial y entretenimiento.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TENDENCIAS -->
+  <section id="tendencias" style="background:var(--dark)">
+    <div class="container">
+      <div class="row align-items-center gy-5">
+        <div class="col-lg-5">
+          <div class="section-label">Tendencias 2025</div>
+          <h2 class="section-title mb-4">Lo que está cambiando el mundo ahora</h2>
+          <p style="color:rgba(232,240,254,0.65);line-height:1.8">Las tecnologías emergentes no son promesas del futuro — están activas hoy, redefiniendo sectores completos y abriendo oportunidades nunca antes imaginadas.</p>
+          <a href="#cta" class="btn-accent mt-4 d-inline-block">Saber más</a>
+        </div>
+        <div class="col-lg-6 offset-lg-1">
+          <div class="d-flex flex-column gap-3">
+            <div class="trend-item">
+              <div class="trend-num">01</div>
+              <div>
+                <h6>IA Generativa Multimodal</h6>
+                <p>Modelos que crean texto, imagen, video y código simultáneamente, acelerando la creatividad y automatización.</p>
+              </div>
+            </div>
+            <div class="trend-item">
+              <div class="trend-num">02</div>
+              <div>
+                <h6>Computación Cuántica</h6>
+                <p>Procesamiento exponencial que resolverá problemas imposibles para los ordenadores clásicos actuales.</p>
+              </div>
+            </div>
+            <div class="trend-item">
+              <div class="trend-num">03</div>
+              <div>
+                <h6>Gemelos Digitales</h6>
+                <p>Réplicas virtuales de objetos físicos que permiten simulación y optimización antes de implementar cambios reales.</p>
+              </div>
+            </div>
+            <div class="trend-item">
+              <div class="trend-num">04</div>
+              <div>
+                <h6>Edge Computing</h6>
+                <p>Procesamiento de datos en el borde de la red para latencia ultra baja en aplicaciones críticas.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="cta" class="text-center">
+    <div class="container">
+      <div class="section-label">¿Listo para innovar?</div>
+      <h2 class="section-title mb-3">Únete a la Revolución Digital</h2>
+      <p style="color:rgba(232,240,254,0.6);max-width:500px;margin:0 auto 2.5rem;line-height:1.7">La tecnología no espera. Empieza hoy a explorar, aprender y construir el futuro que querés ver.</p>
+      <a href="#inicio" class="btn-accent">Comenzar Ahora <i class="bi bi-arrow-right ms-1"></i></a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container text-center">
+      <p>© 2025 <strong style="color:var(--accent)">TechNova</strong> · Tecnología de Innovación · Semana 5 Actividad 1</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
